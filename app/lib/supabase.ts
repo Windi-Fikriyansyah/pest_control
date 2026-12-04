@@ -1,0 +1,210 @@
+export interface WawasanArticle {
+  id: string;
+  slug: string;
+  title: string;
+  description: string;
+  hasExplicitDescription: boolean;
+  category: string;
+  content: string;
+  coverImage: string;
+  images: string[];
+  keywords: string[];
+  readTime: string;
+  date: string;
+  status?: string;
+}
+
+const SUPABASE_URL =
+  process.env.NEXT_PUBLIC_SUPABASE_URL ||
+  "https://donlwlgxkbwaqwvpizxe.supabase.co";
+const SUPABASE_ANON_KEY =
+  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+  "sb_publishable_db_kJJKBQAqnKeFgZkOe8Q_PzryHTvf";
+
+function parseStringArray(value: unknown): string[] {
+  if (Array.isArray(value)) {
+    return value
+      .map((item) => String(item || "").trim())
+      .filter(Boolean);
+  }
+  if (typeof value === "string" && value.trim()) {
+    try {
+      const parsed = JSON.parse(value);
+      if (Array.isArray(parsed)) {
+        return parsed.map((item) => String(item || "").trim()).filter(Boolean);
+      }
+    } catch {
+      return [value.trim()];
+    }
+  }
+  return [];
+}
+
+function stripHtmlAndExtractExcerpt(content: string, title: string): string {
+  const plain = content
+    .replace(/<br\s*\/?>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  const withoutTitle = plain.startsWith(title)
+    ? plain.slice(title.length).trim()
+    : plain;
+
+  if (!withoutTitle) {
+    return "Artikel edukasi dan wawasan pengendalian hama VECOS";
+  }
+
+  return withoutTitle.length > 160
+    ? `${withoutTitle.slice(0, 157)}...`
+    : withoutTitle;
+}
+
+function normalizeArticle(row: Record<string, unknown>): WawasanArticle | null {
+  const title = String(row.title || row.judul || "").trim();
+  const rawSlug = String(row.slug || "").trim();
+  const slug =
+    rawSlug ||
+    title
+      .toLowerCase()
+      .replace(/[^a-z0-9\s-]/g, "")
+      .trim()
+      .replace(/\s+/g, "-");
+
+  if (!title || !slug) return null;
+
+  const rawDate =
+    row.published_at || row.created_at || row.date || row.tanggal || "";
+  let formattedDate = "";
+  if (rawDate) {
+    const parsed = new Date(String(rawDate));
+    if (!Number.isNaN(parsed.getTime())) {
+      formattedDate = parsed.toLocaleDateString("id-ID", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      });
+    } else {
+      formattedDate = String(rawDate);
+    }
+  }
+
+  const content = String(row.content || row.body || row.isi || "");
+  const explicitDesc = String(
+    row.excerpt || row.description || row.summary || row.ringkasan || ""
+  ).trim();
+
+  const imagesFromArray = parseStringArray(row.images);
+  const singleCover = String(
+    row.cover_image || row.image || row.thumbnail || row.gambar || ""
+  ).trim();
+  const allImages =
+    imagesFromArray.length > 0
+      ? imagesFromArray
+      : singleCover
+      ? [singleCover]
+      : [];
+
+  const keywords = parseStringArray(row.keywords);
+
+  return {
+    id: String(row.id || slug),
+    slug,
+    title,
+    description:
+      explicitDesc || stripHtmlAndExtractExcerpt(content, title),
+    hasExplicitDescription: Boolean(explicitDesc),
+    category: String(
+      row.category || row.kategori || keywords[0] || "Wawasan"
+    ),
+    content,
+    coverImage: allImages[0] || "",
+    images: allImages,
+    keywords,
+    readTime: String(row.read_time || row.readTime || "3 Menit Baca"),
+    date: formattedDate || "Terbaru",
+    status: row.status ? String(row.status) : undefined,
+  };
+}
+
+export async function fetchWawasanArticles(): Promise<WawasanArticle[]> {
+  if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return [];
+
+  const headers: HeadersInit = {
+    apikey: SUPABASE_ANON_KEY,
+    Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+    "Content-Type": "application/json",
+  };
+
+  try {
+    let res = await fetch(
+      `${SUPABASE_URL}/rest/v1/articles?select=*&order=created_at.desc`,
+      {
+        headers,
+        cache: "no-store",
+      }
+    );
+
+    if (!res.ok && res.status === 400) {
+      res = await fetch(`${SUPABASE_URL}/rest/v1/articles?select=*`, {
+        headers,
+        cache: "no-store",
+      });
+    }
+
+    if (!res.ok) {
+      return [];
+    }
+
+    const rows = (await res.json()) as Record<string, unknown>[];
+    if (!Array.isArray(rows)) return [];
+
+    return rows
+      .filter((row) => {
+        if (row.is_published === false) return false;
+        if (typeof row.status === "string" && row.status.toLowerCase() === "draft") {
+          return false;
+        }
+        return true;
+      })
+      .map(normalizeArticle)
+      .filter((item): item is WawasanArticle => item !== null);
+  } catch {
+    return [];
+  }
+}
+
+export async function fetchWawasanArticleBySlug(
+  slug: string
+): Promise<WawasanArticle | null> {
+  if (!SUPABASE_URL || !SUPABASE_ANON_KEY || !slug) return null;
+
+  const headers: HeadersInit = {
+    apikey: SUPABASE_ANON_KEY,
+    Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+    "Content-Type": "application/json",
+  };
+
+  try {
+    const res = await fetch(
+      `${SUPABASE_URL}/rest/v1/articles?select=*&slug=eq.${encodeURIComponent(slug)}&limit=1`,
+      {
+        headers,
+        cache: "no-store",
+      }
+    );
+
+    if (res.ok) {
+      const rows = (await res.json()) as Record<string, unknown>[];
+      if (Array.isArray(rows) && rows.length > 0) {
+        const normalized = normalizeArticle(rows[0]);
+        if (normalized) return normalized;
+      }
+    }
+
+    const all = await fetchWawasanArticles();
+    return all.find((item) => item.slug === slug) || null;
+  } catch {
+    return null;
+  }
+}

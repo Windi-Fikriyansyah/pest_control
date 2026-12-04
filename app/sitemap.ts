@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
 import { articles } from "@/app/data/articles";
+import { fetchWawasanArticles } from "@/app/lib/supabase";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://vecos.co.id";
 
   // Halaman Statis Utama
@@ -44,9 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  // Halaman Artikel Dinamis
-  // Setiap ada artikel baru yang ditambahkan ke data articles,
-  // URL akan otomatis terdaftar di sini tanpa perlu diedit manual.
+  // Halaman Artikel Dinamis (Statis Lokal)
   const articleRoutes: MetadataRoute.Sitemap = articles.map((article) => ({
     url: `${baseUrl}/artikel/${article.slug}`,
     lastModified: new Date(),
@@ -54,6 +53,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...articleRoutes];
-}
+  // Halaman Artikel Wawasan Dinamis dari Supabase
+  // Setiap ada artikel baru di tabel Supabase `articles`,
+  // URL /wawasan/[slug] otomatis terdaftar di sitemap.xml.
+  const wawasanArticles = await fetchWawasanArticles();
+  const wawasanRoutes: MetadataRoute.Sitemap = wawasanArticles.map(
+    (article) => ({
+      url: `${baseUrl}/wawasan/${article.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "daily",
+      priority: 0.8,
+    })
+  );
 
+  return [...staticRoutes, ...articleRoutes, ...wawasanRoutes];
+}

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import CallCenterButton from "@/app/components/CallCenterButton";
 import LayananDropdownMenu from "@/app/components/LayananDropdownMenu";
+import WawasanNavItem from "@/app/components/WawasanNavItem";
 
 // =========================================================================
 // PANDUAN PENGGANTIAN GAMBAR & KONTEN BANNER SLIDE UTAMA (HERO SECTION):
@@ -1458,6 +1459,8 @@ Halo Tim VECOS, saya ingin mengajukan jadwal survey lokasi dan konsultasi pengen
               )}
             </div>
 
+            <WawasanNavItem variant="desktop" />
+
             <a
               href="/tentang-vecos"
               className="text-xs lg:text-sm font-extrabold uppercase text-zinc-800 hover:text-[#C81E27] tracking-wider transition-colors"
@@ -1558,6 +1561,10 @@ Halo Tim VECOS, saya ingin mengajukan jadwal survey lokasi dan konsultasi pengen
                 </div>
               )}
             </div>
+            <WawasanNavItem
+              variant="mobile"
+              onMobileNavigate={() => setMobileMenuOpen(false)}
+            />
             <a
               href="/tentang-vecos"
               onClick={() => setMobileMenuOpen(false)}

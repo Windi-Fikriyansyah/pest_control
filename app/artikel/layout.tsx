@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import LayananDropdownMenu from "@/app/components/LayananDropdownMenu";
+import WawasanNavItem from "@/app/components/WawasanNavItem";
 
 // =========================================================================
 // DATA NEGARA & BAHASA UNTUK TRANSLASI OTOMATIS
@@ -475,6 +476,8 @@ export default function ArticleLayout({
               )}
             </div>
 
+            <WawasanNavItem variant="desktop" />
+
             <Link
               href="/tentang-vecos"
               className="text-xs lg:text-sm font-extrabold uppercase text-zinc-800 hover:text-[#C81E27] tracking-wider transition-colors"
@@ -574,6 +577,10 @@ export default function ArticleLayout({
                 </div>
               )}
             </div>
+            <WawasanNavItem
+              variant="mobile"
+              onMobileNavigate={() => setMobileMenuOpen(false)}
+            />
             <Link
               href="/tentang-vecos"
               onClick={() => setMobileMenuOpen(false)}

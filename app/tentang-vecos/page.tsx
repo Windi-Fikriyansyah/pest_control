@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import LayananDropdownMenu from "@/app/components/LayananDropdownMenu";
+import WawasanNavItem from "@/app/components/WawasanNavItem";
 import CallCenterButton from "@/app/components/CallCenterButton";
 
 // =========================================================================
@@ -705,6 +706,8 @@ Halo Tim VECOS, saya ingin mengajukan jadwal survey lokasi dan konsultasi pengen
               )}
             </div>
 
+            <WawasanNavItem variant="desktop" />
+
             <Link
               href="/tentang-vecos"
               className="text-xs lg:text-sm font-extrabold uppercase text-[#C81E27] tracking-wider transition-colors border-b-2 border-[#C81E27] pb-0.5"
@@ -802,6 +805,10 @@ Halo Tim VECOS, saya ingin mengajukan jadwal survey lokasi dan konsultasi pengen
                 </div>
               )}
             </div>
+            <WawasanNavItem
+              variant="mobile"
+              onMobileNavigate={() => setMobileMenuOpen(false)}
+            />
             <Link
               href="/tentang-vecos"
               onClick={() => setMobileMenuOpen(false)}
