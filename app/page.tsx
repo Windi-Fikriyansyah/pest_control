@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import CallCenterButton from "@/app/components/CallCenterButton";
 import LayananDropdownMenu from "@/app/components/LayananDropdownMenu";
 import WawasanNavItem from "@/app/components/WawasanNavItem";
+import FreeGuideSection from "@/app/components/FreeGuideSection";
 
 // =========================================================================
 // PANDUAN PENGGANTIAN GAMBAR & KONTEN BANNER SLIDE UTAMA (HERO SECTION):
@@ -2463,6 +2464,8 @@ Halo Tim VECOS, saya ingin mengajukan jadwal survey lokasi dan konsultasi pengen
         </section>
 
       </main>
+
+      <FreeGuideSection />
 
       {/* ======================================================== */}
       {/* 9. SECTION: SURVEY FORM, FAQ & FOOTER FLOW (FULL WIDTH)  */}
