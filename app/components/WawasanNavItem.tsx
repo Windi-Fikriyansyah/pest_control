@@ -59,7 +59,7 @@ export default function WawasanNavItem({
           </svg>
         </button>
         {isOpen && (
-          <div className="py-1 bg-white border-b border-zinc-100 animate-in fade-in-50">
+          <div className="my-1.5 bg-[#0b0b0b] border border-zinc-800 rounded-lg animate-in fade-in-50">
             <WawasanDropdownMenu
               onItemClick={() => {
                 setIsOpen(false);
@@ -78,31 +78,16 @@ export default function WawasanNavItem({
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className="flex items-center gap-1.5 text-xs lg:text-sm font-extrabold uppercase text-zinc-800 hover:text-[#C81E27] tracking-wider transition-colors cursor-pointer select-none"
+        className={`flex items-center gap-1.5 text-xs lg:text-sm font-extrabold uppercase tracking-wider transition-colors cursor-pointer select-none ${
+          isOpen ? "text-[#C81E27]" : "text-zinc-800 hover:text-[#C81E27]"
+        }`}
         aria-expanded={isOpen}
       >
         <span>WAWASAN</span>
-        <svg
-          className="w-3.5 h-3.5 origin-center inline-block transition-transform duration-300 ease-in-out"
-          style={{
-            transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
-            color: isOpen ? "#C81E27" : "#52525b",
-          }}
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth="2.5"
-            d="M19 9l-7 7-7-7"
-          />
-        </svg>
       </button>
 
       {isOpen && (
-        <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-[360px] sm:w-[410px] md:w-[420px] bg-white rounded-2xl shadow-2xl border border-zinc-200/90 p-2 sm:p-3 z-50 animate-in fade-in-50 zoom-in-95 duration-150">
+        <div className="absolute top-full left-1/2 -translate-x-1/2 mt-5 w-[380px] sm:w-[440px] bg-[#0b0b0b] border border-zinc-800 shadow-2xl px-5 py-4 z-50 animate-in fade-in-50 zoom-in-95 duration-150">
           <WawasanDropdownMenu
             onItemClick={() => setIsOpen(false)}
             variant="desktop"

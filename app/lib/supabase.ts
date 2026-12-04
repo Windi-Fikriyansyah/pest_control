@@ -127,6 +127,14 @@ function normalizeArticle(row: Record<string, unknown>): WawasanArticle | null {
   };
 }
 
+function isPublishedRow(row: Record<string, unknown>): boolean {
+  if (row.is_published === false) return false;
+  return (
+    typeof row.status === "string" &&
+    row.status.trim().toLowerCase() === "published"
+  );
+}
+
 export async function fetchWawasanArticles(): Promise<WawasanArticle[]> {
   if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return [];
 
@@ -160,13 +168,7 @@ export async function fetchWawasanArticles(): Promise<WawasanArticle[]> {
     if (!Array.isArray(rows)) return [];
 
     return rows
-      .filter((row) => {
-        if (row.is_published === false) return false;
-        if (typeof row.status === "string" && row.status.toLowerCase() === "draft") {
-          return false;
-        }
-        return true;
-      })
+      .filter(isPublishedRow)
       .map(normalizeArticle)
       .filter((item): item is WawasanArticle => item !== null);
   } catch {
@@ -196,7 +198,7 @@ export async function fetchWawasanArticleBySlug(
 
     if (res.ok) {
       const rows = (await res.json()) as Record<string, unknown>[];
-      if (Array.isArray(rows) && rows.length > 0) {
+      if (Array.isArray(rows) && rows.length > 0 && isPublishedRow(rows[0])) {
         const normalized = normalizeArticle(rows[0]);
         if (normalized) return normalized;
       }
