@@ -648,6 +648,9 @@ export default function ArticleLayout({
 
           {/* Form Input di Tengah Section */}
           <div className="relative z-10 w-full pt-8 sm:pt-14 pb-16 sm:pb-28 md:pb-32 px-3 sm:px-4 flex flex-col items-center justify-center">
+            <h2 className="text-xl sm:text-3xl md:text-4xl font-black text-white text-center tracking-tight drop-shadow-md mb-5 sm:mb-7 px-2">
+              Jadwalkan Survey dengan Biaya 0 Rupiah
+            </h2>
             {formSubmitted ? (
               <div className="p-5 sm:p-8 bg-emerald-900/90 backdrop-blur-md border border-emerald-400 rounded-2xl text-center space-y-2 max-w-sm sm:max-w-md w-full">
                 <div className="w-9 h-9 sm:w-10 sm:h-10 bg-emerald-500 text-white rounded-full flex items-center justify-center mx-auto text-base sm:text-lg font-bold">

@@ -9,8 +9,11 @@ export interface WawasanArticle {
   coverImage: string;
   images: string[];
   keywords: string[];
+  views: number;
   readTime: string;
   date: string;
+  relativeTime: string;
+  createdAt: string;
   status?: string;
 }
 
@@ -60,6 +63,31 @@ function stripHtmlAndExtractExcerpt(content: string, title: string): string {
     : withoutTitle;
 }
 
+function formatRelativeTime(dateInput: string): string {
+  if (!dateInput) return "Terbaru";
+  const parsed = new Date(dateInput);
+  if (Number.isNaN(parsed.getTime())) return "Terbaru";
+
+  const diffMs = Date.now() - parsed.getTime();
+  if (diffMs < 0) return "Baru saja";
+
+  const diffMinutes = Math.floor(diffMs / 60000);
+  if (diffMinutes < 1) return "Baru saja";
+  if (diffMinutes < 60) return `${diffMinutes} menit yang lalu`;
+
+  const diffHours = Math.floor(diffMinutes / 60);
+  if (diffHours < 24) return `${diffHours} jam yang lalu`;
+
+  const diffDays = Math.floor(diffHours / 24);
+  if (diffDays < 30) return `${diffDays} hari yang lalu`;
+
+  return parsed.toLocaleDateString("id-ID", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+}
+
 function normalizeArticle(row: Record<string, unknown>): WawasanArticle | null {
   const title = String(row.title || row.judul || "").trim();
   const rawSlug = String(row.slug || "").trim();
@@ -73,11 +101,12 @@ function normalizeArticle(row: Record<string, unknown>): WawasanArticle | null {
 
   if (!title || !slug) return null;
 
-  const rawDate =
-    row.published_at || row.created_at || row.date || row.tanggal || "";
+  const rawDate = String(
+    row.published_at || row.created_at || row.date || row.tanggal || ""
+  );
   let formattedDate = "";
   if (rawDate) {
-    const parsed = new Date(String(rawDate));
+    const parsed = new Date(rawDate);
     if (!Number.isNaN(parsed.getTime())) {
       formattedDate = parsed.toLocaleDateString("id-ID", {
         day: "numeric",
@@ -85,7 +114,7 @@ function normalizeArticle(row: Record<string, unknown>): WawasanArticle | null {
         year: "numeric",
       });
     } else {
-      formattedDate = String(rawDate);
+      formattedDate = rawDate;
     }
   }
 
@@ -106,6 +135,7 @@ function normalizeArticle(row: Record<string, unknown>): WawasanArticle | null {
       : [];
 
   const keywords = parseStringArray(row.keywords);
+  const viewsNum = Number(row.views ?? 0);
 
   return {
     id: String(row.id || slug),
@@ -121,8 +151,11 @@ function normalizeArticle(row: Record<string, unknown>): WawasanArticle | null {
     coverImage: allImages[0] || "",
     images: allImages,
     keywords,
+    views: Number.isFinite(viewsNum) ? viewsNum : 0,
     readTime: String(row.read_time || row.readTime || "3 Menit Baca"),
     date: formattedDate || "Terbaru",
+    relativeTime: formatRelativeTime(rawDate),
+    createdAt: rawDate,
     status: row.status ? String(row.status) : undefined,
   };
 }
@@ -133,6 +166,30 @@ function isPublishedRow(row: Record<string, unknown>): boolean {
     typeof row.status === "string" &&
     row.status.trim().toLowerCase() === "published"
   );
+}
+
+export function matchesWawasanCategory(
+  article: WawasanArticle,
+  categorySlug: string
+): boolean {
+  const cat = categorySlug.toLowerCase();
+  const explicitCat = article.category.trim().toLowerCase();
+
+  if (cat === "residential") {
+    return (
+      explicitCat === "residential - edukasi & perlindungan hama rumah tinggal" ||
+      explicitCat.startsWith("residential")
+    );
+  }
+
+  if (cat === "komersial-industri") {
+    return (
+      explicitCat === "komersial & industri - edukasi hama gedung, restoran & pabrik" ||
+      explicitCat.startsWith("komersial")
+    );
+  }
+
+  return true;
 }
 
 export async function fetchWawasanArticles(): Promise<WawasanArticle[]> {
@@ -174,6 +231,29 @@ export async function fetchWawasanArticles(): Promise<WawasanArticle[]> {
   } catch {
     return [];
   }
+}
+
+export async function fetchWawasanArticlesByCategory(
+  categorySlug: string
+): Promise<{
+  articles: WawasanArticle[];
+  popular: WawasanArticle[];
+}> {
+  const allFromDb = await fetchWawasanArticles();
+  const dbFiltered = allFromDb.filter((article) =>
+    matchesWawasanCategory(article, categorySlug)
+  );
+
+  // Artikel populer diambil langsung dari database Supabase berdasarkan kategori & views tertinggi
+  const popular = [...dbFiltered].sort((a, b) => {
+    if (b.views !== a.views) return b.views - a.views;
+    return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+  });
+
+  return {
+    articles: dbFiltered,
+    popular,
+  };
 }
 
 export async function fetchWawasanArticleBySlug(
