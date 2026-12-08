@@ -91,7 +91,7 @@ export default function FreeGuideSection() {
         <div className="lg:col-span-6 flex items-center justify-center">
           {!imgError ? (
             <img
-              src="/images/panduan.png"
+              src="/images/panduan.webp"
               alt="Proteksi Rumah Bebas Hama VECOS"
               loading="lazy"
               decoding="async"
