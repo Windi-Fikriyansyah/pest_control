@@ -10,6 +10,9 @@ export interface WawasanArticle {
   images: string[];
   keywords: string[];
   views: number;
+  isTop: boolean;
+  isTrending: boolean;
+  isPopuler: boolean;
   readTime: string;
   date: string;
   relativeTime: string;
@@ -152,6 +155,13 @@ function normalizeArticle(row: Record<string, unknown>): WawasanArticle | null {
     images: allImages,
     keywords,
     views: Number.isFinite(viewsNum) ? viewsNum : 0,
+    isTop: row.is_top === true || String(row.is_top).toLowerCase() === "true",
+    isTrending:
+      row.is_trending === true ||
+      String(row.is_trending).toLowerCase() === "true",
+    isPopuler:
+      (row.is_popular ?? row.is_populer) === true ||
+      String(row.is_popular ?? row.is_populer).toLowerCase() === "true",
     readTime: String(row.read_time || row.readTime || "3 Menit Baca"),
     date: formattedDate || "Terbaru",
     relativeTime: formatRelativeTime(rawDate),
@@ -238,21 +248,35 @@ export async function fetchWawasanArticlesByCategory(
 ): Promise<{
   articles: WawasanArticle[];
   popular: WawasanArticle[];
+  topArticles: WawasanArticle[];
+  trendingArticles: WawasanArticle[];
 }> {
   const allFromDb = await fetchWawasanArticles();
   const dbFiltered = allFromDb.filter((article) =>
     matchesWawasanCategory(article, categorySlug)
   );
 
-  // Artikel populer diambil langsung dari database Supabase berdasarkan kategori & views tertinggi
-  const popular = [...dbFiltered].sort((a, b) => {
-    if (b.views !== a.views) return b.views - a.views;
-    return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
-  });
+  // Artikel populer diambil langsung dari database Supabase berdasarkan column is_populer = TRUE
+  const popular = dbFiltered
+    .filter((article) => article.isPopuler)
+    .sort((a, b) => {
+      if (b.views !== a.views) return b.views - a.views;
+      return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+    });
+
+  // Maksimal 5 artikel top berdasarkan column is_top = TRUE
+  const topArticles = dbFiltered
+    .filter((article) => article.isTop)
+    .slice(0, 5);
+
+  // Artikel Now Trending berdasarkan column is_trending = TRUE
+  const trendingArticles = dbFiltered.filter((article) => article.isTrending);
 
   return {
     articles: dbFiltered,
     popular,
+    topArticles,
+    trendingArticles,
   };
 }
 

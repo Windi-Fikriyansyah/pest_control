@@ -3,6 +3,9 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { fetchWawasanArticlesByCategory } from "@/app/lib/supabase";
+import WawasanTrendingSlider from "@/app/components/WawasanTrendingSlider";
+import NowTrendingSidebar from "@/app/components/NowTrendingSidebar";
+import TopikEdukasiPopulerList from "@/app/components/TopikEdukasiPopulerList";
 
 const CATEGORY_META: Record<
   string,
@@ -64,11 +67,12 @@ async function CategoryContent({
     notFound();
   }
 
-  const { articles, popular } = await fetchWawasanArticlesByCategory(category);
+  const { articles, popular, topArticles, trendingArticles } =
+    await fetchWawasanArticlesByCategory(category);
 
   return (
-    <div className="w-full bg-white min-h-[75vh] py-6 sm:py-10 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-2xl mx-auto">
+    <div className="w-full bg-white min-h-[75vh] py-6 sm:py-10 px-4 sm:px-8 lg:px-12">
+      <div className="w-full">
         {/* Breadcrumb & Header Kategori Ringkas */}
         <div className="mb-5 flex items-center justify-between gap-2 flex-wrap">
           <nav
@@ -89,20 +93,15 @@ async function CategoryContent({
           </span>
         </div>
 
-        {/* 1. GAMBAR & JUDUL UTAMA KATEGORI (STATIS, BUKAN DARI DATABASE) */}
-        <div className="mb-6 sm:mb-8">
-          <div className="w-full aspect-[16/10] rounded-2xl overflow-hidden bg-zinc-100 border border-zinc-200/80 mb-3.5 sm:mb-4">
-            <img
-              src={meta.heroImage}
-              alt={meta.heroTitle}
-              className="w-full h-full object-cover block"
+        {/* Layout 2 Kolom: Kiri Konten Utama, Kanan Now Trending */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <div className="lg:col-span-8 min-w-0">
+            {/* 1. SLIDER ARTIKEL TOP TRENDING (MAKSIMAL 5 ARTIKEL is_top = TRUE, AUTO 10 DETIK) */}
+            <WawasanTrendingSlider
+              articles={topArticles}
+              fallbackTitle={meta.heroTitle}
+              fallbackImage={meta.heroImage}
             />
-          </div>
-
-          <h1 className="text-xl sm:text-2xl md:text-[28px] font-black text-zinc-950 leading-snug tracking-tight">
-            {meta.heroTitle}
-          </h1>
-        </div>
 
         {articles.length === 0 ? (
           <div className="rounded-2xl border border-zinc-200 bg-zinc-50/70 p-6 sm:p-8 text-center">
@@ -165,39 +164,17 @@ async function CategoryContent({
               ))}
             </div>
 
-            {/* 3. TOPIK EDUKASI POPULER (BERDASARKAN DATABASE VIEWS) */}
-            {popular.length > 0 && (
-              <section className="pt-6 mt-6 border-t border-zinc-200">
-                <h2 className="text-base sm:text-lg font-extrabold text-[#1e3a8a] mb-5">
-                  Topik Edukasi Populer
-                </h2>
-
-                <div className="space-y-4 sm:space-y-5">
-                  {popular.map((item, idx) => (
-                    <Link
-                      key={item.id}
-                      href={`/wawasan/${item.slug}`}
-                      className="flex items-start gap-3 sm:gap-4 group"
-                    >
-                      <span className="text-lg sm:text-xl font-extrabold text-zinc-300 w-7 sm:w-8 shrink-0 leading-tight pt-0.5">
-                        #{idx + 1}
-                      </span>
-
-                      <div className="flex-1 min-w-0">
-                        <h3 className="text-sm sm:text-base font-extrabold text-zinc-950 leading-snug group-hover:text-[#C81E27] transition-colors">
-                          {item.title}
-                        </h3>
-                        <p className="text-[11px] sm:text-xs text-zinc-500 mt-1">
-                          {item.category} | {item.relativeTime}
-                        </p>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              </section>
-            )}
+            {/* 3. TOPIK EDUKASI POPULER (FILTER is_populer = TRUE, 5 DATA PER KLIK) */}
+            <TopikEdukasiPopulerList articles={popular} />
           </>
         )}
+          </div>
+
+          {/* Kolom Kanan: Now Trending (is_trending = TRUE) */}
+          <div className="lg:col-span-4">
+            <NowTrendingSidebar articles={trendingArticles} />
+          </div>
+        </div>
       </div>
     </div>
   );
@@ -211,8 +188,8 @@ export default function WawasanCategoryPage({
   return (
     <Suspense
       fallback={
-        <div className="w-full bg-white min-h-[70vh] py-8 px-4 sm:px-6">
-          <div className="max-w-2xl mx-auto animate-pulse space-y-6">
+        <div className="w-full bg-white min-h-[70vh] py-8 px-4 sm:px-8 lg:px-12">
+          <div className="w-full animate-pulse space-y-6">
             <div className="w-full aspect-[16/10] bg-zinc-200 rounded-2xl" />
             <div className="h-7 bg-zinc-200 rounded w-4/5" />
             <div className="space-y-4 pt-2">

@@ -7,6 +7,7 @@ import {
   fetchWawasanArticleBySlug,
   fetchWawasanArticles,
 } from "@/app/lib/supabase";
+import NowTrendingSidebar from "@/app/components/NowTrendingSidebar";
 
 export async function generateMetadata({
   params,
@@ -130,12 +131,13 @@ async function WawasanContent({
   const relatedArticles = allArticles
     .filter((item) => item.slug !== article.slug)
     .slice(0, 3);
+  const trendingArticles = allArticles.filter((item) => item.isTrending);
 
   const isHtmlContent = /<[a-z][\s\S]*>/i.test(article.content);
 
   return (
-    <div className="w-full py-8 sm:py-12 px-3 sm:px-6 lg:px-8">
-      <div className="max-w-4xl mx-auto">
+    <div className="w-full py-8 sm:py-12 px-3 sm:px-6 lg:px-10">
+      <div className="w-full">
         {/* Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
@@ -152,8 +154,11 @@ async function WawasanContent({
           </span>
         </nav>
 
-        {/* Card Utama Artikel */}
-        <article className="bg-white rounded-3xl shadow-sm border border-zinc-200/90 overflow-hidden p-5 sm:p-8 md:p-12">
+        {/* Layout 2 Kolom: Kiri Detail Artikel, Kanan Now Trending */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <div className="lg:col-span-8 min-w-0">
+            {/* Card Utama Artikel */}
+            <article className="bg-white rounded-3xl shadow-sm border border-zinc-200/90 overflow-hidden p-5 sm:p-8 md:p-12">
           {/* Meta Badges */}
           <div className="flex flex-wrap items-center gap-2.5 mb-4">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 border border-red-200/80 text-[#C81E27] text-xs font-extrabold uppercase tracking-wider">
@@ -321,6 +326,13 @@ async function WawasanContent({
             </div>
           </section>
         )}
+          </div>
+
+          {/* Kolom Kanan: Now Trending (is_trending = TRUE) */}
+          <div className="lg:col-span-4">
+            <NowTrendingSidebar articles={trendingArticles} />
+          </div>
+        </div>
       </div>
     </div>
   );
@@ -334,8 +346,8 @@ export default function WawasanDetailPage({
   return (
     <Suspense
       fallback={
-        <div className="w-full min-h-[60vh] flex items-center justify-center px-3 sm:px-6 lg:px-8 py-12">
-          <div className="animate-pulse space-y-4 w-full max-w-4xl bg-white rounded-3xl p-8 border border-zinc-200">
+        <div className="w-full min-h-[60vh] flex items-center justify-center px-3 sm:px-6 lg:px-10 py-12">
+          <div className="animate-pulse space-y-4 w-full bg-white rounded-3xl p-8 border border-zinc-200">
             <div className="h-4 bg-zinc-200 rounded w-1/4" />
             <div className="h-9 bg-zinc-200 rounded-lg w-3/4" />
             <div className="h-4 bg-zinc-200 rounded w-1/2" />
