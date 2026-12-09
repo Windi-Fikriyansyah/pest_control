@@ -2471,7 +2471,7 @@ Halo Tim VECOS, saya ingin mengajukan jadwal survey lokasi dan konsultasi pengen
       {/* 9. SECTION: SURVEY FORM, FAQ & FOOTER FLOW (FULL WIDTH)  */}
       {/* ======================================================== */}
 
-      <div className={`relative w-full mt-10 sm:mt-16 overflow-visible ${isAnyModalOpen ? "z-0" : ""}`}>
+      <div className={`relative w-full mt-0 overflow-visible ${isAnyModalOpen ? "z-0" : ""}`}>
         {/* 1. Banner Survey dengan Foto Customer (Full Width) */}
         <div id="form-survey" className="w-full relative z-0 overflow-hidden shadow-2xl border-t-4 border-[#dc2626] min-h-[480px] sm:min-h-[640px] md:min-h-[740px] lg:min-h-[800px] flex items-center justify-center">
           {/* Foto Customer Asli */}

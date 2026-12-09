@@ -37,7 +37,7 @@ export default function FreeGuideSection() {
   };
 
   return (
-    <section className="w-full bg-[#cecfd3] rounded-2xl sm:rounded-3xl overflow-hidden px-4 sm:px-8 lg:px-14 xl:px-20 py-10 sm:py-14">
+    <section className="w-full mt-10 sm:mt-16 bg-[#cecfd3] rounded-t-2xl sm:rounded-t-3xl rounded-b-none overflow-hidden px-4 sm:px-8 lg:px-14 xl:px-20 py-10 sm:py-14">
       <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-6 items-center">
         {/* Kolom Kiri: Headline, Deskripsi & Form Email */}
         <div className="lg:col-span-7 space-y-4 sm:space-y-5">
