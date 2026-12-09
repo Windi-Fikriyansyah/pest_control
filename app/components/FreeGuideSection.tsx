@@ -14,22 +14,22 @@ export default function FreeGuideSection() {
   };
 
   return (
-    <section className="w-full px-4 sm:px-8 lg:px-14 xl:px-20 pt-10 sm:pt-14 pb-2 sm:pb-4">
-      <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+    <section className="w-full bg-[#cecfd3] rounded-2xl sm:rounded-3xl overflow-hidden px-4 sm:px-8 lg:px-14 xl:px-20 py-10 sm:py-14">
+      <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-6 items-center">
         {/* Kolom Kiri: Headline, Deskripsi & Form Email */}
-        <div className="lg:col-span-6 space-y-4 sm:space-y-5">
+        <div className="lg:col-span-7 space-y-4 sm:space-y-5">
           <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[42px] font-black text-zinc-950 leading-[1.14] tracking-tight">
             Jangan Biarkan Hama Merusak Rumah &amp; Kesehatan Keluarga Anda.
           </h2>
 
-          <p className="text-xs sm:text-sm md:text-base text-zinc-600 leading-relaxed max-w-xl">
+          <p className="text-xs sm:text-sm md:text-base text-zinc-700 leading-relaxed max-w-2xl">
             Dapatkan panduan gratis cara mendeteksi rayap &amp; hama tersembunyi
             sebelum terlambat&mdash;plus akses prioritas promo inspeksi gratis dari
             tim ahli kami.
           </p>
 
           {submitted ? (
-            <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800 text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 max-w-xl">
+            <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800 text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 max-w-2xl">
               <span>
                 ✓ Terima kasih! Panduan gratis telah dikirim ke{" "}
                 <strong>{email}</strong>.
@@ -48,7 +48,7 @@ export default function FreeGuideSection() {
           ) : (
             <form
               onSubmit={handleSubmit}
-              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-1 max-w-xl"
+              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-1 max-w-2xl"
             >
               <label htmlFor="free-guide-email" className="sr-only">
                 Masukkan email aktif Anda
@@ -88,7 +88,7 @@ export default function FreeGuideSection() {
         </div>
 
         {/* Kolom Kanan: Gambar Ilustrasi (Ganti src sesuai nama file gambar Anda di folder public/images/) */}
-        <div className="lg:col-span-6 flex items-center justify-center">
+        <div className="lg:col-span-5 flex items-center justify-center lg:justify-end">
           {!imgError ? (
             <img
               src="/images/panduan.webp"
