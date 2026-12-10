@@ -285,6 +285,42 @@ export async function POST(req: NextRequest) {
       console.error("Brevo sales notify warning:", await notifyRes.text());
     }
 
+    // 3. Simpan email pengunjung ke database Supabase (tabel guide_leads)
+    const supabaseUrl =
+      process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() ||
+      "https://donlwlgxkbwaqwvpizxe.supabase.co";
+    const supabaseKey =
+      process.env.SUPABASE_SERVICE_ROLE_KEY?.trim() ||
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim() ||
+      "sb_publishable_db_kJJKBQAqnKeFgZkOe8Q_PzryHTvf";
+
+    if (supabaseUrl && supabaseKey) {
+      try {
+        const dbRes = await fetch(`${supabaseUrl}/rest/v1/guide_leads`, {
+          method: "POST",
+          headers: {
+            apikey: supabaseKey,
+            Authorization: `Bearer ${supabaseKey}`,
+            "Content-Type": "application/json",
+            Prefer: "return=minimal",
+          },
+          body: JSON.stringify({
+            email,
+            source: "panduan-gratis-homepage",
+          }),
+        });
+
+        if (!dbRes.ok) {
+          console.error(
+            "Supabase guide_leads insert warning:",
+            await dbRes.text()
+          );
+        }
+      } catch (dbErr) {
+        console.error("Supabase guide_leads error:", dbErr);
+      }
+    }
+
     return NextResponse.json({ success: true });
   } catch (err) {
     console.error("Send guide route error:", err);
