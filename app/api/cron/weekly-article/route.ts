@@ -223,8 +223,11 @@ export async function GET(req: NextRequest) {
     );
 
     if (!articlesRes.ok) {
+      const errDetail = await articlesRes.text();
       return NextResponse.json(
-        { error: "Gagal mengambil artikel top dari Supabase." },
+        {
+          error: `Gagal mengambil artikel top dari Supabase (${articlesRes.status}): ${errDetail}`,
+        },
         { status: 500 }
       );
     }
@@ -263,8 +266,11 @@ export async function GET(req: NextRequest) {
     );
 
     if (!leadsRes.ok) {
+      const errDetail = await leadsRes.text();
       return NextResponse.json(
-        { error: "Gagal mengambil daftar email dari tabel guide_leads." },
+        {
+          error: `Gagal mengambil daftar email dari tabel guide_leads (${leadsRes.status}): ${errDetail}`,
+        },
         { status: 500 }
       );
     }
