@@ -227,65 +227,7 @@ export async function POST(req: NextRequest) {
       timeStyle: "short",
     });
 
-    const brevoHeaders = {
-      accept: "application/json",
-      "content-type": "application/json",
-      "api-key": apiKey,
-    };
-
-    // 1. Kirim Welcome Email + Panduan PDF ke pengunjung (Reply-To ke info@vecos.co.id)
-    const welcomeRes = await fetch("https://api.brevo.com/v3/smtp/email", {
-      method: "POST",
-      headers: brevoHeaders,
-      body: JSON.stringify({
-        sender: {
-          name: senderName,
-          email: senderEmail,
-        },
-        replyTo: {
-          email: replyToEmail,
-          name: "VECOS Customer Care",
-        },
-        to: [{ email }],
-        subject: "Dokumen Panduan Deteksi Rayap & Hama Properti — VECOS",
-        htmlContent: buildWelcomeEmailHtml(pdfUrl),
-        textContent: buildWelcomeEmailText(pdfUrl),
-      }),
-    });
-
-    if (!welcomeRes.ok) {
-      const errDetail = await welcomeRes.text();
-      console.error("Brevo welcome email error:", errDetail);
-      return NextResponse.json(
-        { error: "Gagal mengirim email panduan melalui Brevo." },
-        { status: 502 }
-      );
-    }
-
-    // 2. Kirim Notifikasi Internal ke tim operasional/penjualan (sales@ / info@vecos.co.id)
-    const notifyRes = await fetch("https://api.brevo.com/v3/smtp/email", {
-      method: "POST",
-      headers: brevoHeaders,
-      body: JSON.stringify({
-        sender: {
-          name: `${senderName} (Notifikasi Website)`,
-          email: senderEmail,
-        },
-        replyTo: {
-          email,
-        },
-        to: [{ email: salesNotifyEmail }],
-        subject: `Permintaan Panduan Baru dari ${email}`,
-        htmlContent: buildSalesNotificationHtml(email, waktuWib),
-        textContent: buildSalesNotificationText(email, waktuWib),
-      }),
-    });
-
-    if (!notifyRes.ok) {
-      console.error("Brevo sales notify warning:", await notifyRes.text());
-    }
-
-    // 3. Simpan email pengunjung ke database Supabase (tabel guide_leads)
+    // 1. Simpan email pengunjung ke database Supabase terlebih dahulu agar lead tidak hilang
     const supabaseUrl =
       process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() ||
       "https://donlwlgxkbwaqwvpizxe.supabase.co";
@@ -319,6 +261,89 @@ export async function POST(req: NextRequest) {
       } catch (dbErr) {
         console.error("Supabase guide_leads error:", dbErr);
       }
+    }
+
+    const brevoHeaders = {
+      accept: "application/json",
+      "content-type": "application/json",
+      "api-key": apiKey,
+    };
+
+    const sendBrevoEmail = async (payload: Record<string, unknown>) => {
+      const delays = [1000, 2000];
+      let res = await fetch("https://api.brevo.com/v3/smtp/email", {
+        method: "POST",
+        headers: brevoHeaders,
+        body: JSON.stringify(payload),
+      });
+
+      // Retry hingga 2 kali tambahan jika server Brevo mengalami gangguan sementara (5xx / 503)
+      for (const delay of delays) {
+        if (res.status < 500) break;
+        await new Promise((r) => setTimeout(r, delay));
+        res = await fetch("https://api.brevo.com/v3/smtp/email", {
+          method: "POST",
+          headers: brevoHeaders,
+          body: JSON.stringify(payload),
+        });
+      }
+      return res;
+    };
+
+    // 2. Kirim Welcome Email + Panduan PDF ke pengunjung (Reply-To ke info@vecos.co.id)
+    const welcomeRes = await sendBrevoEmail({
+      sender: {
+        name: senderName,
+        email: senderEmail,
+      },
+      replyTo: {
+        email: replyToEmail,
+        name: "VECOS Customer Care",
+      },
+      to: [{ email }],
+      subject: "Dokumen Panduan Deteksi Rayap & Hama Properti - VECOS",
+      htmlContent: buildWelcomeEmailHtml(pdfUrl),
+      textContent: buildWelcomeEmailText(pdfUrl),
+    });
+
+    if (!welcomeRes.ok) {
+      const errText = await welcomeRes.text();
+      console.error("Brevo welcome email error:", welcomeRes.status, errText);
+      let brevoMessage = "";
+      try {
+        const parsed = JSON.parse(errText);
+        brevoMessage = parsed?.message ? ` (${parsed.message})` : "";
+      } catch {
+        brevoMessage = errText ? ` (${errText.slice(0, 120)})` : "";
+      }
+      return NextResponse.json(
+        {
+          error:
+            welcomeRes.status === 503
+              ? "Server email Brevo sedang mengalami gangguan/overload sementara (503). Data email Anda sudah tersimpan, silakan coba kirim ulang beberapa saat lagi."
+              : `Gagal mengirim email panduan melalui Brevo${brevoMessage}`,
+        },
+        { status: 502 }
+      );
+    }
+
+    // 3. Kirim Notifikasi Internal ke tim operasional/penjualan (sales@ / info@vecos.co.id)
+    const notifyRes = await sendBrevoEmail({
+      sender: {
+        name: `${senderName} (Notifikasi Website)`,
+        email: senderEmail,
+      },
+      replyTo: {
+        email,
+      },
+      to: [{ email: salesNotifyEmail }],
+      subject: `Permintaan Panduan Baru dari ${email}`,
+      htmlContent: buildSalesNotificationHtml(email, waktuWib),
+      textContent: buildSalesNotificationText(email, waktuWib),
+    });
+
+    if (!notifyRes.ok) {
+      console.error("Brevo sales notify warning:", await notifyRes.text());
     }
 
     return NextResponse.json({ success: true });
