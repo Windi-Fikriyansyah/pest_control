@@ -8,98 +8,85 @@ function buildWelcomeEmailHtml(pdfUrl: string): string {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Panduan Gratis Deteksi Hama - VECOS</title>
+  <title>Dokumen Panduan Deteksi Hama - VECOS</title>
 </head>
-<body style="margin:0;padding:0;background-color:#eef1f5;font-family:'Plus Jakarta Sans',Arial,Helvetica,sans-serif;color:#18181b;">
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#eef1f5;padding:32px 16px;">
+<body style="margin:0;padding:0;background-color:#f4f4f5;font-family:'Plus Jakarta Sans',Arial,Helvetica,sans-serif;color:#18181b;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#f4f4f5;padding:28px 14px;">
     <tr>
       <td align="center">
-        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:600px;background-color:#ffffff;border-radius:20px;overflow:hidden;border:1px solid #e4e4e7;box-shadow:0 10px 25px rgba(0,0,0,0.06);">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:580px;background-color:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #e4e4e7;">
           
           <!-- Header Merah Khas VECOS -->
           <tr>
-            <td style="background-color:#C81E27;padding:24px 32px;text-align:left;">
-              <span style="font-size:26px;font-weight:900;letter-spacing:2px;color:#ffffff;text-transform:uppercase;display:inline-block;">
+            <td style="background-color:#C81E27;padding:20px 28px;text-align:left;">
+              <span style="font-size:22px;font-weight:900;letter-spacing:1.8px;color:#ffffff;text-transform:uppercase;display:inline-block;">
                 VECOS
               </span>
-              <span style="display:block;font-size:11px;font-weight:700;color:#fee2e2;letter-spacing:1px;text-transform:uppercase;margin-top:4px;">
-                Professional Pest Control &amp; Termite Protection
+              <span style="display:block;font-size:11px;font-weight:600;color:#fee2e2;letter-spacing:0.6px;margin-top:3px;">
+                Perlindungan Properti &amp; Pengendalian Hama Profesional
               </span>
             </td>
           </tr>
 
-          <!-- Konten Utama -->
+          <!-- Konten Utama Gaya Transaksional -->
           <tr>
-            <td style="padding:32px 32px 24px 32px;">
-              <p style="margin:0 0 12px 0;font-size:12px;font-weight:800;color:#C81E27;text-transform:uppercase;letter-spacing:0.8px;">
-                Panduan Eksklusif Untuk Anda
+            <td style="padding:28px 28px 22px 28px;">
+              <p style="margin:0 0 14px 0;font-size:15px;line-height:1.6;color:#18181b;">
+                Halo,
               </p>
 
-              <h1 style="margin:0 0 16px 0;font-size:22px;line-height:1.3;font-weight:900;color:#09090b;">
-                Jangan Biarkan Hama Merusak Rumah &amp; Kesehatan Keluarga Anda
-              </h1>
-
-              <p style="margin:0 0 18px 0;font-size:14px;line-height:1.65;color:#3f3f46;">
-                Halo! Terima kasih telah menghubungi <strong>VECOS Pest Control</strong>. Sesuai permintaan Anda, berikut adalah akses panduan praktis cara mendeteksi serangan rayap dan hama tersembunyi sebelum kerusakan semakin parah.
+              <p style="margin:0 0 16px 0;font-size:14px;line-height:1.65;color:#3f3f46;">
+                Terima kasih telah menghubungi <strong>VECOS Pest Control</strong>. Sesuai permintaan Anda melalui website kami, berikut kami kirimkan akses dokumen <strong>Panduan Deteksi Dini Rayap &amp; Hama Tersembunyi</strong> untuk membantu melindungi bangunan serta kenyamanan keluarga Anda.
               </p>
 
-              <!-- Kotak Ringkasan Isi Panduan -->
-              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;margin-bottom:24px;">
+              <!-- Ringkasan Poin -->
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#fafafa;border-left:3px solid #C81E27;border-radius:6px;margin-bottom:22px;">
                 <tr>
-                  <td style="padding:18px 20px;">
-                    <p style="margin:0 0 10px 0;font-size:13px;font-weight:800;color:#09090b;">
-                      Apa yang akan Anda pelajari di panduan ini:
+                  <td style="padding:14px 16px;">
+                    <p style="margin:0 0 8px 0;font-size:13px;font-weight:700;color:#18181b;">
+                      Ringkasan isi panduan:
                     </p>
-                    <p style="margin:0 0 6px 0;font-size:13px;line-height:1.5;color:#52525b;">
-                      &#10003;&nbsp; 7 tanda awal serangan rayap di struktur kayu &amp; dinding rumah
+                    <p style="margin:0 0 5px 0;font-size:13px;line-height:1.5;color:#52525b;">
+                      &bull; 7 tanda awal serangan rayap di struktur kayu dan dinding bangunan
                     </p>
-                    <p style="margin:0 0 6px 0;font-size:13px;line-height:1.5;color:#52525b;">
-                      &#10003;&nbsp; Titik rawan masuknya tikus, kecoa Jerman, dan nyamuk di hunian
+                    <p style="margin:0 0 5px 0;font-size:13px;line-height:1.5;color:#52525b;">
+                      &bull; Titik rawan masuknya tikus, kecoa Jerman, dan nyamuk di area hunian
                     </p>
                     <p style="margin:0;font-size:13px;line-height:1.5;color:#52525b;">
-                      &#10003;&nbsp; Langkah pencegahan aman untuk keluarga &amp; hewan peliharaan
+                      &bull; Langkah pencegahan aman untuk keluarga dan hewan peliharaan
                     </p>
                   </td>
                 </tr>
               </table>
 
-              <!-- Tombol Utama Unduh PDF -->
-              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-bottom:14px;">
+              <!-- 1 Tombol Utama (Transaksional) -->
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-bottom:22px;">
                 <tr>
-                  <td align="center">
-                    <a href="${pdfUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-block;background-color:#C81E27;color:#ffffff;font-size:14px;font-weight:800;text-decoration:none;padding:14px 28px;border-radius:12px;letter-spacing:0.5px;text-transform:uppercase;">
-                      Unduh Panduan Gratis (PDF)
+                  <td align="left">
+                    <a href="${pdfUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-block;background-color:#C81E27;color:#ffffff;font-size:14px;font-weight:700;text-decoration:none;padding:12px 24px;border-radius:10px;">
+                      Buka Dokumen Panduan (PDF)
                     </a>
                   </td>
                 </tr>
               </table>
 
-              <!-- Tombol Sekunder Inspeksi Gratis -->
-              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-bottom:24px;">
-                <tr>
-                  <td align="center">
-                    <a href="https://vecos.co.id/#form-survey" target="_blank" rel="noopener noreferrer" style="display:inline-block;background-color:#f4f4f5;color:#18181b;font-size:13px;font-weight:700;text-decoration:none;padding:12px 24px;border-radius:12px;border:1px solid #e4e4e7;">
-                      Jadwalkan Survey Lokasi Gratis (Rp 0) &rarr;
-                    </a>
-                  </td>
-                </tr>
-              </table>
+              <p style="margin:0 0 14px 0;font-size:13px;line-height:1.65;color:#3f3f46;">
+                Apabila Anda ingin menjadwalkan inspeksi lokasi atau menanyakan estimasi penanganan hama di properti Anda, silakan langsung <strong>balas (Reply) email ini</strong> agar terhubung dengan tim kami di <a href="mailto:info@vecos.co.id" style="color:#C81E27;font-weight:600;text-decoration:none;">info@vecos.co.id</a>, atau isi jadwal kunjungan melalui halaman <a href="https://vecos.co.id/#form-survey" style="color:#C81E27;font-weight:600;text-decoration:none;">formulir survey VECOS</a>.
+              </p>
 
-              <p style="margin:0;font-size:13px;line-height:1.6;color:#52525b;border-top:1px solid #f4f4f5;padding-top:18px;">
-                <strong>Butuh konsultasi cepat, tanya estimasi harga jasa, atau ingin langsung dijadwalkan survey?</strong><br />
-                Anda cukup <strong>membalas (Reply) email ini</strong>, dan pesan Anda akan langsung diterima oleh tim layanan pelanggan kami di <a href="mailto:info@vecos.co.id" style="color:#C81E27;font-weight:700;text-decoration:none;">info@vecos.co.id</a>.
+              <p style="margin:0;font-size:13px;line-height:1.6;color:#3f3f46;">
+                Salam hangat,<br />
+                <strong>Tim Edukasi &amp; Layanan Klien VECOS</strong>
               </p>
             </td>
           </tr>
 
           <!-- Footer -->
           <tr>
-            <td style="background-color:#fafafa;padding:18px 32px;border-top:1px solid #e4e4e7;text-align:center;">
-              <p style="margin:0 0 4px 0;font-size:12px;font-weight:700;color:#27272a;">
-                PT Vecos Intitama Mulya
-              </p>
-              <p style="margin:0;font-size:11px;color:#71717a;">
-                Layanan Pengendalian Hama Profesional &bull; <a href="https://vecos.co.id" style="color:#C81E27;text-decoration:none;">vecos.co.id</a>
+            <td style="background-color:#fafafa;padding:16px 28px;border-top:1px solid #e4e4e7;">
+              <p style="margin:0;font-size:11px;line-height:1.5;color:#71717a;">
+                PT Vecos Intitama Mulya &bull; <a href="https://vecos.co.id" style="color:#52525b;text-decoration:none;">https://vecos.co.id</a><br />
+                Email ini dikirim karena Anda mengajukan permintaan dokumen panduan melalui website resmi VECOS.
               </p>
             </td>
           </tr>
@@ -112,39 +99,61 @@ function buildWelcomeEmailHtml(pdfUrl: string): string {
 </html>`;
 }
 
+function buildWelcomeEmailText(pdfUrl: string): string {
+  return [
+    "Halo,",
+    "",
+    "Terima kasih telah menghubungi VECOS Pest Control.",
+    "Sesuai permintaan Anda melalui website kami, berikut adalah tautan dokumen Panduan Deteksi Dini Rayap & Hama Tersembunyi:",
+    "",
+    `Buka Dokumen Panduan (PDF): ${pdfUrl}`,
+    "",
+    "Ringkasan isi panduan:",
+    "- 7 tanda awal serangan rayap di struktur kayu dan dinding bangunan",
+    "- Titik rawan masuknya tikus, kecoa Jerman, dan nyamuk di area hunian",
+    "- Langkah pencegahan aman untuk keluarga dan hewan peliharaan",
+    "",
+    "Apabila Anda ingin menjadwalkan inspeksi lokasi atau berkonsultasi mengenai penanganan hama, cukup balas (Reply) email ini untuk terhubung dengan tim kami di info@vecos.co.id, atau kunjungi https://vecos.co.id/#form-survey",
+    "",
+    "Salam hangat,",
+    "Tim Edukasi & Layanan Klien VECOS",
+    "PT Vecos Intitama Mulya",
+  ].join("\n");
+}
+
 function buildSalesNotificationHtml(subscriberEmail: string, waktuWib: string): string {
   return `<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <title>Lead Baru Panduan Gratis - VECOS</title>
+  <title>Permintaan Panduan Baru - VECOS</title>
 </head>
-<body style="margin:0;padding:0;background-color:#eef1f5;font-family:Arial,Helvetica,sans-serif;color:#18181b;">
+<body style="margin:0;padding:0;background-color:#f4f4f5;font-family:Arial,Helvetica,sans-serif;color:#18181b;">
   <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="padding:24px 16px;">
     <tr>
       <td align="center">
-        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:560px;background-color:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #e4e4e7;">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:560px;background-color:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #e4e4e7;">
           <tr>
-            <td style="background-color:#C81E27;padding:18px 24px;">
-              <span style="font-size:18px;font-weight:900;color:#ffffff;letter-spacing:1px;">
-                NOTIFIKASI LEAD BARU &bull; VECOS
+            <td style="background-color:#C81E27;padding:16px 24px;">
+              <span style="font-size:16px;font-weight:800;color:#ffffff;letter-spacing:0.6px;">
+                Notifikasi Permintaan Panduan &bull; VECOS
               </span>
             </td>
           </tr>
           <tr>
             <td style="padding:24px;">
               <p style="margin:0 0 14px 0;font-size:14px;color:#3f3f46;line-height:1.5;">
-                Ada calon klien baru yang meminta <strong>Panduan Gratis &amp; Akses Prioritas Promo Inspeksi</strong> melalui website utama:
+                Ada calon klien baru yang mengajukan permintaan dokumen panduan melalui website utama:
               </p>
-              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;margin-bottom:18px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:16px;">
                 <tr>
-                  <td style="padding:16px;">
+                  <td style="padding:14px 16px;">
                     <p style="margin:0 0 8px 0;font-size:13px;color:#52525b;">
                       <strong>Email Pengunjung:</strong><br />
-                      <a href="mailto:${subscriberEmail}" style="color:#C81E27;font-weight:800;font-size:15px;text-decoration:none;">${subscriberEmail}</a>
+                      <a href="mailto:${subscriberEmail}" style="color:#C81E27;font-weight:700;font-size:14px;text-decoration:none;">${subscriberEmail}</a>
                     </p>
                     <p style="margin:0 0 8px 0;font-size:13px;color:#52525b;">
-                      <strong>Sumber Form:</strong> Section Panduan Gratis (Homepage)
+                      <strong>Sumber:</strong> Formulir Panduan (Homepage)
                     </p>
                     <p style="margin:0;font-size:13px;color:#52525b;">
                       <strong>Waktu Masuk:</strong> ${waktuWib} WIB
@@ -163,6 +172,18 @@ function buildSalesNotificationHtml(subscriberEmail: string, waktuWib: string): 
   </table>
 </body>
 </html>`;
+}
+
+function buildSalesNotificationText(subscriberEmail: string, waktuWib: string): string {
+  return [
+    "Notifikasi Permintaan Panduan - VECOS",
+    "",
+    `Email Pengunjung: ${subscriberEmail}`,
+    "Sumber: Formulir Panduan (Homepage)",
+    `Waktu Masuk: ${waktuWib} WIB`,
+    "",
+    "Anda dapat langsung membalas email ini untuk menghubungi calon klien tersebut.",
+  ].join("\n");
 }
 
 export async function POST(req: NextRequest) {
@@ -226,9 +247,9 @@ export async function POST(req: NextRequest) {
           name: "VECOS Customer Care",
         },
         to: [{ email }],
-        subject:
-          "Panduan Gratis: Cara Mendeteksi Rayap & Hama Tersembunyi — VECOS",
+        subject: "Dokumen Panduan Deteksi Rayap & Hama Properti — VECOS",
         htmlContent: buildWelcomeEmailHtml(pdfUrl),
+        textContent: buildWelcomeEmailText(pdfUrl),
       }),
     });
 
@@ -254,8 +275,9 @@ export async function POST(req: NextRequest) {
           email,
         },
         to: [{ email: salesNotifyEmail }],
-        subject: `[Lead Panduan Gratis] Permintaan Baru dari ${email}`,
+        subject: `Permintaan Panduan Baru dari ${email}`,
         htmlContent: buildSalesNotificationHtml(email, waktuWib),
+        textContent: buildSalesNotificationText(email, waktuWib),
       }),
     });
 
