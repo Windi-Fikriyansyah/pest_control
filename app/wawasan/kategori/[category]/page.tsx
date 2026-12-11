@@ -7,6 +7,7 @@ import WawasanTrendingSlider from "@/app/components/WawasanTrendingSlider";
 import NowTrendingSidebar from "@/app/components/NowTrendingSidebar";
 import TopikEdukasiPopulerList from "@/app/components/TopikEdukasiPopulerList";
 import WawasanArticleList from "@/app/components/WawasanArticleList";
+import WawasanHomepageSidebar from "@/app/components/WawasanHomepageSidebar";
 
 const CATEGORY_META: Record<
   string,
@@ -122,9 +123,10 @@ async function CategoryContent({
         )}
           </div>
 
-          {/* Kolom Kanan: Now Trending (is_trending = TRUE) */}
+          {/* Kolom Kanan: Now Trending + Semua Section Halaman Utama */}
           <div className="lg:col-span-4">
             <NowTrendingSidebar articles={trendingArticles} />
+            <WawasanHomepageSidebar />
           </div>
         </div>
       </div>

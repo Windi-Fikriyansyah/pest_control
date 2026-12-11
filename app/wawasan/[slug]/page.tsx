@@ -8,6 +8,7 @@ import {
   fetchWawasanArticles,
 } from "@/app/lib/supabase";
 import NowTrendingSidebar from "@/app/components/NowTrendingSidebar";
+import WawasanHomepageSidebar from "@/app/components/WawasanHomepageSidebar";
 
 export async function generateMetadata({
   params,
@@ -328,9 +329,10 @@ async function WawasanContent({
         )}
           </div>
 
-          {/* Kolom Kanan: Now Trending (is_trending = TRUE) */}
+          {/* Kolom Kanan: Now Trending + Semua Section Halaman Utama */}
           <div className="lg:col-span-4">
             <NowTrendingSidebar articles={trendingArticles} />
+            <WawasanHomepageSidebar />
           </div>
         </div>
       </div>

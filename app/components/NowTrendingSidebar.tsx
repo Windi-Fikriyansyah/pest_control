@@ -10,7 +10,7 @@ export default function NowTrendingSidebar({
   articles,
 }: NowTrendingSidebarProps) {
   return (
-    <aside className="w-full lg:sticky lg:top-24 bg-zinc-50/90 border border-zinc-200/90 rounded-2xl p-5 sm:p-6">
+    <aside className="w-full bg-zinc-50/90 border border-zinc-200/90 rounded-2xl p-5 sm:p-6">
       {/* Header Now Trending */}
       <div className="flex items-center gap-2 pb-3 mb-4 border-b border-zinc-200">
         <span className="w-1.5 h-5 rounded-full bg-[#C81E27]" />
