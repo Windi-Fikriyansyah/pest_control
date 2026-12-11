@@ -226,6 +226,30 @@ const sidebarPests = [
   },
 ];
 
+const clientLogosRow1 = [
+  { name: "Logo 1", image: "/images/logo/1.png", extraZoom: true },
+  { name: "Logo 2", image: "/images/logo/2.png" },
+  { name: "Logo 3", image: "/images/logo/3.png", extraZoom: true },
+  { name: "Logo 4", image: "/images/logo/4.png" },
+  { name: "Logo 5", image: "/images/logo/5.png" },
+  { name: "Logo 6", image: "/images/logo/6.png", noZoom: true },
+  { name: "Logo 7", image: "/images/logo/7.png", extraZoom: true },
+  { name: "Logo 8", image: "/images/logo/8.png" },
+  { name: "Logo 9", image: "/images/logo/9.png" },
+];
+
+const clientLogosRow2 = [
+  { name: "Logo 10", image: "/images/logo/10.png" },
+  { name: "Logo 11", image: "/images/logo/11.png" },
+  { name: "Logo 12", image: "/images/logo/12.png" },
+  { name: "Logo 13", image: "/images/logo/13.png" },
+  { name: "Logo 14", image: "/images/logo/14.png", extraZoom: true },
+  { name: "Logo 15", image: "/images/logo/15.png" },
+  { name: "Logo 16", image: "/images/logo/16.png" },
+  { name: "Logo 17", image: "/images/logo/17.png?v=3", noZoom: true },
+  { name: "Logo 18", image: "/images/logo/18.png" },
+];
+
 export default function WawasanHomepageSidebar() {
   const router = useRouter();
   const [heroIdx, setHeroIdx] = useState(0);
@@ -239,6 +263,39 @@ export default function WawasanHomepageSidebar() {
   const [selectedLocation, setSelectedLocation] = useState("Jakarta");
   const [detectedAddress, setDetectedAddress] = useState<string | null>(null);
   const [locationDetecting, setLocationDetecting] = useState(false);
+
+  // State Form "Panduan Gratis"
+  const [guideEmail, setGuideEmail] = useState("");
+  const [guideLoading, setGuideLoading] = useState(false);
+  const [guideSubmitted, setGuideSubmitted] = useState(false);
+  const [guideErrorMsg, setGuideErrorMsg] = useState("");
+
+  const handleGuideSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!guideEmail.trim()) return;
+
+    setGuideLoading(true);
+    setGuideErrorMsg("");
+
+    try {
+      const res = await fetch("/api/send-guide", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: guideEmail.trim() }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setGuideErrorMsg(data.error || "Gagal mengirim panduan. Silakan coba lagi.");
+      } else {
+        setGuideSubmitted(true);
+        setGuideEmail("");
+      }
+    } catch {
+      setGuideErrorMsg("Terjadi kesalahan jaringan. Silakan coba lagi.");
+    } finally {
+      setGuideLoading(false);
+    }
+  };
 
   // Auto-rotate Hero setiap 6 detik
   useEffect(() => {
@@ -321,25 +378,27 @@ export default function WawasanHomepageSidebar() {
               <div
                 key={slide.id}
                 onClick={() => router.push(`/artikel/${slide.slug}`)}
-                className={`absolute inset-0 transition-opacity duration-700 ease-in-out cursor-pointer ${
-                  isActive
+                className={`absolute inset-0 transition-opacity duration-700 ease-in-out cursor-pointer ${isActive
                     ? "opacity-100 z-10 pointer-events-auto"
                     : "opacity-0 z-0 pointer-events-none"
-                }`}
+                  }`}
               >
                 <img
                   src={slide.imageMobile}
                   alt={slide.title}
                   loading={index === 0 ? "eager" : "lazy"}
-                  className="w-full h-full object-cover object-center scale-105 block"
+                  className="absolute inset-0 w-full h-full object-cover object-center scale-105 block"
                 />
 
                 {/* Dark Gradient Overlay */}
                 <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-black/30 pointer-events-none" />
 
                 {/* Content Box */}
-                <div className="relative h-full w-full px-5 pt-8 pb-[300px] flex flex-col justify-start">
-                  <div className="space-y-2.5">
+                <div className="relative z-10 h-full w-full px-5 pt-6 pb-[300px] flex flex-col justify-start">
+                  <p className="text-3xl font-extrabold tracking-widest text-white uppercase drop-shadow-md">
+                    VECOS
+                  </p>
+                  <div className="mt-6 space-y-2.5">
                     <h2 className="text-xl font-black text-white leading-tight tracking-tight drop-shadow-md">
                       {slide.title}
                     </h2>
@@ -465,9 +524,8 @@ export default function WawasanHomepageSidebar() {
 
               {/* Kolom 3: Lokasi */}
               <div
-                className={`flex items-center gap-2 px-2.5 py-2 border-b border-zinc-300 transition-colors duration-200 ${
-                  detectedAddress ? "bg-blue-50/70" : ""
-                }`}
+                className={`flex items-center gap-2 px-2.5 py-2 border-b border-zinc-300 transition-colors duration-200 ${detectedAddress ? "bg-blue-50/70" : ""
+                  }`}
               >
                 <div className="text-zinc-900 shrink-0">
                   <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
@@ -518,11 +576,10 @@ export default function WawasanHomepageSidebar() {
               <button
                 type="button"
                 onClick={handleUseCurrentLocation}
-                className={`inline-flex items-center gap-2 px-3 py-2 min-h-[40px] rounded-lg border shadow-sm text-xs font-semibold transition-all cursor-pointer select-none ${
-                  detectedAddress
+                className={`inline-flex items-center gap-2 px-3 py-2 min-h-[40px] rounded-lg border shadow-sm text-xs font-semibold transition-all cursor-pointer select-none ${detectedAddress
                     ? "bg-blue-50 border-blue-300 text-[#00629b]"
                     : "bg-white/95 hover:bg-white border-zinc-200/90 text-[#00629b] hover:text-[#004e7c]"
-                }`}
+                  }`}
               >
                 <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                   <circle cx="12" cy="12" r="7" />
@@ -554,11 +611,10 @@ export default function WawasanHomepageSidebar() {
               <div
                 key={slide.id}
                 onClick={() => router.push(`/artikel/${slide.slug}`)}
-                className={`absolute inset-0 transition-opacity duration-700 ease-in-out cursor-pointer ${
-                  isActive
+                className={`absolute inset-0 transition-opacity duration-700 ease-in-out cursor-pointer ${isActive
                     ? "opacity-100 z-10 pointer-events-auto"
                     : "opacity-0 z-0 pointer-events-none"
-                }`}
+                  }`}
               >
                 <img
                   src={slide.image}
@@ -681,11 +737,10 @@ export default function WawasanHomepageSidebar() {
                 type="button"
                 onClick={() => setOfferIdx(idx)}
                 aria-label={`Pilih penawaran ${idx + 1}`}
-                className={`rounded-full transition-all cursor-pointer ${
-                  idx === offerIdx
+                className={`rounded-full transition-all cursor-pointer ${idx === offerIdx
                     ? "w-3 h-3 bg-[#C81E27]"
                     : "w-2 h-2 bg-red-200 hover:bg-[#C81E27]/50"
-                }`}
+                  }`}
               />
             ))}
           </div>
@@ -713,11 +768,10 @@ export default function WawasanHomepageSidebar() {
               type="button"
               onClick={() => setPestPage(0)}
               disabled={pestPage === 0}
-              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all ${
-                pestPage === 0
+              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all ${pestPage === 0
                   ? "bg-zinc-100 text-zinc-400 cursor-not-allowed border border-zinc-200"
                   : "bg-white text-zinc-800 hover:bg-[#C81E27] hover:text-white border border-zinc-300 shadow-sm cursor-pointer"
-              }`}
+                }`}
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M15 19l-7-7 7-7" />
@@ -739,11 +793,10 @@ export default function WawasanHomepageSidebar() {
               type="button"
               onClick={() => setPestPage(1)}
               disabled={pestPage === 1}
-              className={`flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold transition-all ${
-                pestPage === 1
+              className={`flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold transition-all ${pestPage === 1
                   ? "bg-zinc-100 text-zinc-400 cursor-not-allowed border border-zinc-200"
                   : "bg-[#C81E27] text-white hover:bg-[#b01820] shadow-md shadow-red-600/30 cursor-pointer"
-              }`}
+                }`}
             >
               <span>Selanjutnya</span>
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -824,6 +877,130 @@ export default function WawasanHomepageSidebar() {
               </>
             )}
           </button>
+        </div>
+      </section>
+
+      {/* ======================================================== */}
+      {/* 4. OUR CLIENT (TAMPILAN PERSIS MOBILE HOMEPAGE MARQUEE)   */}
+      {/* ======================================================== */}
+      <section className="space-y-6 w-full overflow-hidden py-2">
+        <div className="space-y-2 text-center">
+          <p className="text-xs font-bold tracking-widest text-[#C81E27] uppercase">
+            Dipercaya Berbagai Sektor
+          </p>
+          <h2 className="text-2xl font-extrabold tracking-tight text-zinc-950">
+            Our Client
+          </h2>
+          <p className="text-xs text-zinc-600 leading-relaxed max-w-sm mx-auto">
+            Dipercaya oleh institusi, fasilitas publik, perhotelan, dan korporasi terkemuka.
+          </p>
+        </div>
+
+        <div className="relative space-y-3.5 overflow-hidden py-1">
+          {/* Gradient Fade Mask kiri & kanan */}
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-white via-white/80 to-transparent z-10" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-white via-white/80 to-transparent z-10" />
+
+          {/* Baris 1: Bergerak ke Kanan */}
+          <div className="flex w-max animate-marquee-right gap-3.5">
+            {[...clientLogosRow1, ...clientLogosRow1].map((client, idx) => (
+              <div
+                key={`row1-${idx}`}
+                className="group shrink-0 h-16 w-40 px-3 py-2 bg-white rounded-xl border border-zinc-200/80 shadow-2xs flex items-center justify-center overflow-hidden"
+              >
+                <div className="relative w-full h-full flex items-center justify-center">
+                  <img
+                    src={client.image}
+                    alt={client.name}
+                    loading="lazy"
+                    className={`max-h-full max-w-full object-contain transition-transform duration-300 ${client.noZoom
+                        ? "scale-100 group-hover:scale-105"
+                        : client.extraZoom
+                          ? "scale-[1.40] group-hover:scale-[1.55]"
+                          : "scale-110 group-hover:scale-115"
+                      }`}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Baris 2: Bergerak ke Kiri */}
+          <div className="flex w-max animate-marquee-left gap-3.5">
+            {[...clientLogosRow2, ...clientLogosRow2].map((client, idx) => (
+              <div
+                key={`row2-${idx}`}
+                className="group shrink-0 h-16 w-40 px-3 py-2 bg-white rounded-xl border border-zinc-200/80 shadow-2xs flex items-center justify-center overflow-hidden"
+              >
+                <div className="relative w-full h-full flex items-center justify-center">
+                  <img
+                    src={client.image}
+                    alt={client.name}
+                    loading="lazy"
+                    className={`max-h-full max-w-full object-contain transition-transform duration-300 ${client.noZoom
+                        ? "scale-100 group-hover:scale-105"
+                        : client.extraZoom
+                          ? "scale-[1.40] group-hover:scale-[1.55]"
+                          : "scale-110 group-hover:scale-115"
+                      }`}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ======================================================== */}
+      {/* 5. PANDUAN GRATIS (TAMPILAN PERSIS MOBILE HOMEPAGE)      */}
+      {/* ======================================================== */}
+      <section className="bg-[#cecfd3] rounded-2xl overflow-hidden px-5 py-7 space-y-5 w-full">
+        <div className="space-y-3">
+          <h2 className="text-2xl font-extrabold tracking-tight text-zinc-950 leading-[1.15]">
+            Jangan Biarkan Hama Merusak Rumah &amp; Kesehatan Keluarga Anda.
+          </h2>
+          <p className="text-xs sm:text-sm text-zinc-800 leading-relaxed">
+            Dapatkan panduan gratis cara mendeteksi rayap &amp; hama tersembunyi sebelum terlambat—plus akses prioritas promo inspeksi gratis dari tim ahli kami.
+          </p>
+        </div>
+
+        {guideSubmitted ? (
+          <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-xs text-emerald-800 font-semibold">
+            Terima kasih! Panduan gratis telah dikirim ke email Anda. Silakan cek kotak masuk atau folder spam.
+          </div>
+        ) : (
+          <form onSubmit={handleGuideSubmit} className="space-y-2.5">
+            <input
+              type="email"
+              required
+              value={guideEmail}
+              onChange={(e) => setGuideEmail(e.target.value)}
+              placeholder="Masukkan email aktif Anda..."
+              className="w-full h-11 px-4 rounded-xl bg-white border border-zinc-300 text-xs text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#C81E27]"
+            />
+            <button
+              type="submit"
+              disabled={guideLoading}
+              className="w-full h-11 rounded-xl bg-[#C81E27] hover:bg-[#b01820] disabled:opacity-60 text-white text-xs font-extrabold tracking-wider uppercase shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              <span>{guideLoading ? "MENGIRIM..." : "KIRIM PANDUAN GRATIS"}</span>
+            </button>
+            {guideErrorMsg && (
+              <p className="text-xs text-red-700 font-medium">{guideErrorMsg}</p>
+            )}
+          </form>
+        )}
+
+        <div className="pt-1 flex justify-center">
+          <img
+            src="/images/panduan.webp"
+            alt="Panduan Gratis Pengendalian Hama VECOS"
+            loading="lazy"
+            className="w-full max-w-[320px] h-auto object-contain"
+          />
         </div>
       </section>
     </div>

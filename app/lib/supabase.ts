@@ -66,31 +66,6 @@ function stripHtmlAndExtractExcerpt(content: string, title: string): string {
     : withoutTitle;
 }
 
-function formatRelativeTime(dateInput: string): string {
-  if (!dateInput) return "Terbaru";
-  const parsed = new Date(dateInput);
-  if (Number.isNaN(parsed.getTime())) return "Terbaru";
-
-  const diffMs = Date.now() - parsed.getTime();
-  if (diffMs < 0) return "Baru saja";
-
-  const diffMinutes = Math.floor(diffMs / 60000);
-  if (diffMinutes < 1) return "Baru saja";
-  if (diffMinutes < 60) return `${diffMinutes} menit yang lalu`;
-
-  const diffHours = Math.floor(diffMinutes / 60);
-  if (diffHours < 24) return `${diffHours} jam yang lalu`;
-
-  const diffDays = Math.floor(diffHours / 24);
-  if (diffDays < 30) return `${diffDays} hari yang lalu`;
-
-  return parsed.toLocaleDateString("id-ID", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
-}
-
 function normalizeArticle(row: Record<string, unknown>): WawasanArticle | null {
   const title = String(row.title || row.judul || "").trim();
   const rawSlug = String(row.slug || "").trim();
@@ -164,7 +139,7 @@ function normalizeArticle(row: Record<string, unknown>): WawasanArticle | null {
       String(row.is_popular ?? row.is_populer).toLowerCase() === "true",
     readTime: String(row.read_time || row.readTime || "3 Menit Baca"),
     date: formattedDate || "Terbaru",
-    relativeTime: formatRelativeTime(rawDate),
+    relativeTime: "Ditinjau oleh : Tim Manajemen Hama Terpadu (IPM) VECOS",
     createdAt: rawDate,
     status: row.status ? String(row.status) : undefined,
   };
