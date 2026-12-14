@@ -297,7 +297,13 @@ export default function WawasanHomepageSidebar() {
 
   const handleQuickSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const message = `Halo Tim VECOS, saya ingin konsultasi pengendalian hama:\n• Jenis Hama: ${selectedPest}\n• Jenis Properti: ${selectedProperty}\n• Lokasi: ${selectedLocation}\nMohon informasi jadwal survey lokasi. Terima kasih.`;
+    const now = new Date();
+    const y = String(now.getFullYear()).slice(-2);
+    const m = String(now.getMonth() + 1).padStart(2, "0");
+    const d = String(now.getDate()).padStart(2, "0");
+    const rand = Math.random().toString(36).substring(2, 6).toUpperCase();
+    const code = `${y}${m}${d}-${rand}`;
+    const message = `Halo Tim VECOS, saya ingin konsultasi pengendalian hama:\n\n* Jenis Hama: ${selectedPest}\n* Jenis Properti: ${selectedProperty}\n* Lokasi: ${selectedLocation}\n\nMohon informasi jadwal survey lokasi. Terima kasih.\n(Kode Referensi CS ${code})`;
     window.open(
       `https://wa.me/6285743681500?text=${encodeURIComponent(message)}`,
       "_blank",
