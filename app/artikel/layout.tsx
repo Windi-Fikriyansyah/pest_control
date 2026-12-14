@@ -3,7 +3,6 @@
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import LayananDropdownMenu from "@/app/components/LayananDropdownMenu";
 import WawasanNavItem from "@/app/components/WawasanNavItem";
 import OurClientSection from "@/app/components/OurClientSection";
@@ -233,12 +232,11 @@ function SearchableSelect({
 
 export default function ArticleLayout({
   children,
+  showWawasanSections = false,
 }: {
   children: React.ReactNode;
+  showWawasanSections?: boolean;
 }) {
-  const pathname = usePathname();
-  const isWawasanPage = pathname?.startsWith("/wawasan");
-
   // Navigation states
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [layananDropdownOpen, setLayananDropdownOpen] = useState(false);
@@ -634,7 +632,7 @@ export default function ArticleLayout({
         {children}
       </main>
 
-      {isWawasanPage && (
+      {showWawasanSections && (
         <>
           <div className="w-full px-2 sm:px-4 md:px-6 lg:px-8 py-10 sm:py-14">
             <OurClientSection />
@@ -646,7 +644,7 @@ export default function ArticleLayout({
       {/* ======================================================== */}
       {/* 2. SECTION: SURVEY FORM, FAQ & FOOTER FLOW (FULL WIDTH)  */}
       {/* ======================================================== */}
-      <div className={`relative w-full ${isWawasanPage ? "mt-0" : "mt-10 sm:mt-16"} overflow-visible ${isAnyModalOpen ? "z-0" : ""}`}>
+      <div className={`relative w-full ${showWawasanSections ? "mt-0" : "mt-10 sm:mt-16"} overflow-visible ${isAnyModalOpen ? "z-0" : ""}`}>
         {/* 1. Banner Survey dengan Foto Customer (Full Width) */}
         <div id="form-survey" className="w-full relative z-0 overflow-hidden shadow-2xl border-t-4 border-[#dc2626] min-h-[480px] sm:min-h-[640px] md:min-h-[740px] lg:min-h-[800px] flex items-center justify-center">
           {/* Foto Customer Asli */}

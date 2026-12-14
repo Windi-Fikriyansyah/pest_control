@@ -5,5 +5,5 @@ export default function WawasanLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <ArtikelLayout>{children}</ArtikelLayout>;
+  return <ArtikelLayout showWawasanSections>{children}</ArtikelLayout>;
 }
