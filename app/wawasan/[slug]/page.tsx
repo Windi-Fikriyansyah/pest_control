@@ -9,6 +9,7 @@ import {
 } from "@/app/lib/supabase";
 import NowTrendingSidebar from "@/app/components/NowTrendingSidebar";
 import WawasanHomepageSidebar from "@/app/components/WawasanHomepageSidebar";
+import WawasanArticleTracker from "@/app/components/WawasanArticleTracker";
 
 export async function generateMetadata({
   params,
@@ -138,6 +139,7 @@ async function WawasanContent({
 
   return (
     <div className="w-full py-8 sm:py-12 px-3 sm:px-6 lg:px-10">
+      <WawasanArticleTracker articleId={article.id} slug={article.slug} />
       <div className="w-full">
         {/* Breadcrumb */}
         <nav
@@ -200,7 +202,7 @@ async function WawasanContent({
           )}
 
           {/* Isi Konten Artikel */}
-          <div className="space-y-4">
+          <div id="wawasan-article-body" className="space-y-4">
             {article.content ? (
               isHtmlContent ? (
                 <div
@@ -270,7 +272,10 @@ async function WawasanContent({
                 <span>Amankan Properti Anda</span>
               </a>
 
-              <CallCenterButton className="bg-zinc-200 hover:bg-zinc-300 active:scale-95 text-zinc-900 font-extrabold text-xs sm:text-sm md:text-base px-6 sm:px-7 py-3.5 sm:py-4 rounded-full transition-all cursor-pointer inline-flex items-center gap-2 border border-zinc-300 shadow-sm" />
+              <CallCenterButton
+                trackingData={{ id: article.id, slug: article.slug }}
+                className="bg-zinc-200 hover:bg-zinc-300 active:scale-95 text-zinc-900 font-extrabold text-xs sm:text-sm md:text-base px-6 sm:px-7 py-3.5 sm:py-4 rounded-full transition-all cursor-pointer inline-flex items-center gap-2 border border-zinc-300 shadow-sm"
+              />
             </div>
 
             <div className="pt-6 border-t border-zinc-100 flex flex-col sm:flex-row items-center justify-between gap-4">

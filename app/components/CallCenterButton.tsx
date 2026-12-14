@@ -1,19 +1,28 @@
 "use client";
 
 import React from "react";
+import {
+  trackWawasanCtaClick,
+  type ArticleTrackingData,
+} from "@/app/components/WawasanArticleTracker";
 
 export default function CallCenterButton({
   className = "",
   children,
   showIcon = true,
+  trackingData,
 }: {
   className?: string;
   children?: React.ReactNode;
   showIcon?: boolean;
+  trackingData?: ArticleTrackingData;
 }) {
   const handleCallCenterClick = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
+    if (trackingData) {
+      trackWawasanCtaClick(trackingData);
+    }
     const now = new Date();
     const y = String(now.getFullYear()).slice(-2);
     const m = String(now.getMonth() + 1).padStart(2, "0");
