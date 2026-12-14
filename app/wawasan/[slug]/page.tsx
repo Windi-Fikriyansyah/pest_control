@@ -168,7 +168,7 @@ async function WawasanContent({
               {article.category}
             </span>
             <span className="text-xs font-medium text-zinc-500">
-              {article.date}
+              Ditinjau oleh : Tim Manajemen Hama Terpadu (IPM)
             </span>
             <span className="text-zinc-300">•</span>
             <span className="text-xs font-medium text-zinc-500">
